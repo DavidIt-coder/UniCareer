@@ -1,0 +1,11 @@
+fastapi>=0.120,<1
+uvicorn>=0.37,<1
+pydantic>=2.12,<3
+httpx>=0.28,<1
+python-dotenv>=1.1,<2
+mcp>=1.20,<2
+python-multipart>=0.0.20
+pypdf>=5
+rapidocr>=3,<4
+onnxruntime>=1.23
+Pillow>=11
