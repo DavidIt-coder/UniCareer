@@ -5,13 +5,13 @@
 | 路径 | 核对结果 | 预定职责 |
 |---|---|---|
 | backend/requirements.txt、backend/app/config.py | 空文件 | Python 依赖、模型与工具配置 |
-| backend/app/agents/ | 目录占位 | 六个专业 Agent、追问总控、首次编排 |
-| backend/app/api/ | 目录占位 | FastAPI 路由、上传、会话、任务事件 |
+| backend/app/agents/ | 目录占位 | 五个 SimpleAgent 与 Python 编排类 CareerPlanner |
+| backend/app/api/ | 目录占位 | FastAPI 路由、上传与单次咨询 |
 | backend/app/models/ | 目录占位 | Pydantic 输入、输出与跨 Agent 契约 |
-| backend/app/services/ | 目录占位 | MCP、地图、模型、附件解析、存储边界 |
+| backend/app/services/ | 目录占位 | MCP、地图、模型、附件解析 |
 | frontend/package.json、tsconfig.json、vite.config.ts | 空文件 | 依赖、TypeScript、构建配置 |
 | frontend/src/main.ts、App.vue、views/Home.vue | 空文件 | 入口、会话壳层、首页 |
-| frontend/src/router/、services/api.ts、types/index.ts | 目录占位或空文件 | 路由、HTTP 与 SSE、共享类型 |
+| frontend/src/router/、services/api.ts、types/index.ts | 目录占位或空文件 | 路由、HTTP 请求、共享类型 |
 | docs/（含参考资料） | 已有文档 | 现行分册、参考资料、课程 PDF 和 Word 快照 |
 
 ## 目标模块边界
@@ -19,24 +19,26 @@
 ```mermaid
 flowchart LR
   UI["Vue 3 对话与卡片"] -->|HTTP| API["FastAPI"]
-  API --> Flow["首次编排与追问路由"]
+  API --> Flow["CareerPlanner 固定编排"]
   Flow --> Agents["HelloAgents 专业智能体"]
   Agents --> Model["ECNU-Plus 或 DeepSeek"]
   Agents --> Tools["校招宝 / 高德 / Tavily"]
-  Flow --> DB[("SQLite")]
-  Flow -->|进度事件| API
-  API -->|SSE| UI
+  Flow --> Context["本次咨询上下文"]
+  API -->|阶段结果| UI
 ```
 
-模型服务负责调用与结构化解析，工具服务负责协议、超时与字段归一化。决定是否允许重新搜索、写入结果或修改条件的逻辑由后端编排层负责。前端根据任务状态呈现卡片和交互。
+前端采用 Vue 3、TypeScript、Vite 和 Ant Design Vue。FastAPI 使用 Pydantic 验证输入和阶段结果。CareerPlanner 在学生确认画像、选择方向和选中岗位后继续推进流程。模型服务接入 ECNU-Plus 或 DeepSeek，工具服务按需调用外部接口。
 
 ## 建议实施顺序
 
-| 阶段 | 需要打通的路径 | 完成依据 |
+| 阶段 | 工作 | 完成依据 |
 |---|---|---|
-| 1　最小闭环 | 文字输入 → 画像确认 → 选方向 → 校招宝搜索与详情 → 岗位卡片 | 能从页面打开对应原始公告，缺项如实展示 |
-| 2　输入与记忆 | 简历、课表、补问、SQLite 与新会话 | 跨学期用例通过，旧课表不会覆盖本次时间 |
-| 3　推荐与工具 | 高德、Tavily、匹配、协商 | 能解释一次匹配及一次未匹配，补查有来源 |
-| 4　交互与验收 | 进度、收藏、对比、追问、求职准备 | 完整录制主用例，核对异常场景和课程材料 |
+| 1 | 环境及工具接入 | 模型与校招宝能返回有效结果，Tavily 和高德分别验证成功与失败分支 |
+| 2 | 用户画像、职业探索 | 无简历也能完成补问、确认画像并选方向 |
+| 3 | 岗位搜索 | 由选择生成检索词，取详情、去重、保留原始链接 |
+| 4 | 综合推荐 | 能解释硬性冲突、信息不足与推荐排序，按需展示通勤地图 |
+| 5 | 求职准备 | 选中岗位后生成有经历依据的面试重点和学习方向 |
+| 6 | 前端联调 | 一次咨询从表单运行到建议，展示真实进度与基本错误提示 |
+| 7 | 课程验收 | 按 [用例与演示](docs/验收/用例与演示.md) 记录真实运行，提交实验报告和视频 |
 
-校招宝搜索与详情已通过独立请求验证。项目自身的服务启动、HelloAgents 工具适配和浏览器联调均待验证。首个可运行版本完成后，在 [README](README.md) 补经验证的安装和启动命令。
+校招宝的搜索与详情已通过独立请求验证。项目自身的模型接入、工具联调和浏览器流程待验证。首个可运行版本完成后，在 [README](README.md) 补经验证的安装和启动命令。
