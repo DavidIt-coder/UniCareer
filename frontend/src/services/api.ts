@@ -1,42 +1,42 @@
-import type { Student, Profile, Direction, Recommendation, Preparation } from '../types'
+import type { Student, Profile, ProfileResult, Direction, Recommendation, Preparation,
+  SearchRequest, Selection, Turn, Reply } from '../types'
 
-async function post<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch('/api/' + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(65000),
-  })
-  if (!response.ok) throw await failure(response)
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch('/api/' + path, init)
+  if (!response.ok) {
+    const { detail } = await response.json().catch(() => ({}))
+    if (typeof detail === 'string') throw new Error(detail)
+    if (Array.isArray(detail)) throw new Error('请核对输入格式或长度（' + detail[0]?.loc?.join('.') + '）。')
+    throw new Error('服务请求失败（' + response.status + '），请稍后重试。')
+  }
   return response.json()
 }
 
-async function failure(response: Response) {
-  const body = await response.json().catch(() => ({}))
-  return new Error(typeof body.detail === 'string' ? body.detail : '请求失败，请检查输入长度或后端服务。')
-}
-
-export interface Turn {
-  role: 'user' | 'assistant'
-  content: string
+// 推荐请求包含多次串行工具调用，由后端控制每次调用的超时。
+function post<T>(path: string, body: unknown) {
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
 }
 
 export const api = {
+  health: () => request<{ mode: 'live'; model_available: boolean; amap_configured: boolean;
+    tavily_configured: boolean; campus_transport: string }>('health'),
   async upload(file: File): Promise<string> {
     const body = new FormData()
     body.append('file', file)
-    const response = await fetch('/api/attachments', { method: 'POST', body, signal: AbortSignal.timeout(90000) })
-    if (!response.ok) throw await failure(response)
-    return (await response.json()).text
+    return (await request<{ text: string }>('attachments', { method: 'POST', body })).text
   },
-  chat: (student: Student, history: Turn[], message: string, use_model: boolean) =>
-    post<{ student: Student; answer: string; directions: Direction[] }>('chat', { student, history, message, use_model }),
-  profile: (student: Student) => post<Profile>('profile', student),
-  directions: (profile: Profile) => post<Direction[]>('directions', profile),
-  recommend: (profile: Profile, directions: string[]) =>
-    post<Recommendation[]>('recommendations', { profile, directions }),
-  prepare: (profile: Profile, job: Recommendation) =>
-    post<Preparation>('preparation', { profile, job }),
-  followup: (profile: Profile, job: Recommendation, question: string) =>
-    post<{ answer: string }>('followup', { profile, job, question }),
+  chat: (student: Student, history: Turn[], message: string) =>
+    post<Reply>('chat', { student, history, message }),
+  profile: (student: Student) => post<ProfileResult>('profile', student),
+  directions: (profile: Profile) => post<Direction[]>('directions?confirmed=true', profile),
+  recommend: (data: SearchRequest) => post<Recommendation[]>('recommendations', data),
+  confirmPlace: (data: Selection, index: number) =>
+    post<Recommendation>('confirm-place?index=' + index, data),
+  prepare: (data: Selection) => post<Preparation>('preparation', data),
+  followup: (data: Selection, question: string) =>
+    post<{ answer: string }>('followup', { ...data, question }),
 }

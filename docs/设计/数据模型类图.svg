@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1380" width="1680" height="1380" role="img" aria-labelledby="title desc">
+<title id="title">UniCareer · 求职数据模型类图</title>
+<desc id="desc">16 个 Pydantic 模型。空心三角表示继承，箭头表示字段引用。仅展示各自声明的字段。</desc>
+<defs>
+<marker id="inherit" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L15 8 L1 15Z" fill="white" stroke="#34496c" stroke-width="1.5"/></marker>
+<marker id="ref" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#167764" stroke-width="2"/></marker>
+<style>text{font-family:'Microsoft YaHei','PingFang SC',sans-serif;fill:#18304b}.heading{font-size:21px;font-weight:bold;fill:white}.sub{font-size:16px;fill:white}.field{font:17px Consolas,monospace}.type{font:16px Consolas,monospace;fill:#41617d}.key{font-size:17px;fill:#46617a}</style></defs>
+<rect width="1680" height="1380" fill="#f5f8fa"/>
+<text x="40" y="55" font-size="32" font-weight="bold">职引 · UniCareer　数据模型类图</text>
+<text x="40" y="99" class="key">MISSION 02　 /　 16 个模型　 ·　 子类仅列新增字段　 ·　 ? 可为空　 ·　 [] 列表　 ·　 enum 限定取值</text>
+<path d="M1020 85 h64" stroke="#34496c" stroke-width="2" marker-end="url(#inherit)"/><text x="1100" y="91" class="key">继承，指向父类</text>
+<path d="M1320 85 h64" stroke="#167764" stroke-width="2" marker-end="url(#ref)"/><text x="1400" y="91" class="key">字段引用，指向字段类型</text>
+<g transform="translate(40 140)"><rect width="340" height="106" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#33628a"/><text class="heading" x="16" y="29">Turn</text><text class="sub" x="324" y="28" text-anchor="end">单条消息</text>
+<text class="field" x="16" y="69">role</text><text class="type" x="324" y="69" text-anchor="end">enum</text>
+<text class="field" x="16" y="90">content</text><text class="type" x="324" y="90" text-anchor="end">str</text>
+</g>
+<g transform="translate(40 335)"><rect width="340" height="148" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#33628a"/><text class="heading" x="16" y="29">Conversation</text><text class="sub" x="324" y="28" text-anchor="end">咨询请求</text>
+<text class="field" x="16" y="69">student</text><text class="type" x="324" y="69" text-anchor="end">Student</text>
+<text class="field" x="16" y="90">history</text><text class="type" x="324" y="90" text-anchor="end">Turn[]</text>
+<text class="field" x="16" y="111">message</text><text class="type" x="324" y="111" text-anchor="end">str</text>
+<text class="field" x="16" y="132">use_model</text><text class="type" x="324" y="132" text-anchor="end">bool</text>
+</g>
+<g transform="translate(40 580)"><rect width="340" height="127" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#33628a"/><text class="heading" x="16" y="29">Reply</text><text class="sub" x="324" y="28" text-anchor="end">咨询回复</text>
+<text class="field" x="16" y="69">student</text><text class="type" x="324" y="69" text-anchor="end">Student</text>
+<text class="field" x="16" y="90">answer</text><text class="type" x="324" y="90" text-anchor="end">str</text>
+<text class="field" x="16" y="111">directions</text><text class="type" x="324" y="111" text-anchor="end">Direction[]</text>
+</g>
+<g transform="translate(40 825)"><rect width="340" height="169" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#33628a"/><text class="heading" x="16" y="29">Direction</text><text class="sub" x="324" y="28" text-anchor="end">职业方向</text>
+<text class="field" x="16" y="69">name</text><text class="type" x="324" y="69" text-anchor="end">Text</text>
+<text class="field" x="16" y="90">work</text><text class="type" x="324" y="90" text-anchor="end">Text</text>
+<text class="field" x="16" y="111">gap</text><text class="type" x="324" y="111" text-anchor="end">Text</text>
+<text class="field" x="16" y="132">reason</text><text class="type" x="324" y="132" text-anchor="end">str</text>
+<text class="field" x="16" y="153">keywords</text><text class="type" x="324" y="153" text-anchor="end">str[]</text>
+</g>
+<g transform="translate(460 140)"><rect width="340" height="127" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Skill</text><text class="sub" x="324" y="28" text-anchor="end">技能</text>
+<text class="field" x="16" y="69">name</text><text class="type" x="324" y="69" text-anchor="end">str</text>
+<text class="field" x="16" y="90">level</text><text class="type" x="324" y="90" text-anchor="end">enum</text>
+<text class="field" x="16" y="111">evidence</text><text class="type" x="324" y="111" text-anchor="end">str</text>
+</g>
+<g transform="translate(460 340)"><rect width="340" height="379" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Student</text><text class="sub" x="324" y="28" text-anchor="end">学生信息</text>
+<text class="field" x="16" y="69">school</text><text class="type" x="324" y="69" text-anchor="end">str</text>
+<text class="field" x="16" y="90">campus</text><text class="type" x="324" y="90" text-anchor="end">str</text>
+<text class="field" x="16" y="111">major</text><text class="type" x="324" y="111" text-anchor="end">str</text>
+<text class="field" x="16" y="132">grade</text><text class="type" x="324" y="132" text-anchor="end">str</text>
+<text class="field" x="16" y="153">education</text><text class="type" x="324" y="153" text-anchor="end">str</text>
+<text class="field" x="16" y="174">courses</text><text class="type" x="324" y="174" text-anchor="end">str[]</text>
+<text class="field" x="16" y="195">skills</text><text class="type" x="324" y="195" text-anchor="end">Skill[]</text>
+<text class="field" x="16" y="216">experience</text><text class="type" x="324" y="216" text-anchor="end">str</text>
+<text class="field" x="16" y="237">city</text><text class="type" x="324" y="237" text-anchor="end">str</text>
+<text class="field" x="16" y="258">availability</text><text class="type" x="324" y="258" text-anchor="end">str</text>
+<text class="field" x="16" y="279">goal</text><text class="type" x="324" y="279" text-anchor="end">str</text>
+<text class="field" x="16" y="300">preference</text><text class="type" x="324" y="300" text-anchor="end">str</text>
+<text class="field" x="16" y="321">commute_origin</text><text class="type" x="324" y="321" text-anchor="end">str</text>
+<text class="field" x="16" y="342">hard_conditions</text><text class="type" x="324" y="342" text-anchor="end">str[]</text>
+<text class="field" x="16" y="363">soft_preferences</text><text class="type" x="324" y="363" text-anchor="end">str[]</text>
+</g>
+<g transform="translate(460 800)"><rect width="340" height="85" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Profile</text><text class="sub" x="324" y="28" text-anchor="end">用户画像</text>
+<text class="field" x="16" y="69">summary</text><text class="type" x="324" y="69" text-anchor="end">str</text>
+</g>
+<g transform="translate(460 1000)"><rect width="340" height="106" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">SearchRequest</text><text class="sub" x="324" y="28" text-anchor="end">岗位检索请求</text>
+<text class="field" x="16" y="69">profile</text><text class="type" x="324" y="69" text-anchor="end">Profile</text>
+<text class="field" x="16" y="90">directions</text><text class="type" x="324" y="90" text-anchor="end">Text[]</text>
+</g>
+<g transform="translate(880 140)"><rect width="340" height="337" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#34496c"/><text class="heading" x="16" y="29">Job</text><text class="sub" x="324" y="28" text-anchor="end">招聘岗位</text>
+<text class="field" x="16" y="69">id</text><text class="type" x="324" y="69" text-anchor="end">Text</text>
+<text class="field" x="16" y="90">title</text><text class="type" x="324" y="90" text-anchor="end">Text</text>
+<text class="field" x="16" y="111">company</text><text class="type" x="324" y="111" text-anchor="end">Text</text>
+<text class="field" x="16" y="132">city</text><text class="type" x="324" y="132" text-anchor="end">str</text>
+<text class="field" x="16" y="153">salary</text><text class="type" x="324" y="153" text-anchor="end">Text</text>
+<text class="field" x="16" y="174">requirement</text><text class="type" x="324" y="174" text-anchor="end">Text</text>
+<text class="field" x="16" y="195">source_url</text><text class="type" x="324" y="195" text-anchor="end">str?</text>
+<text class="field" x="16" y="216">jd</text><text class="type" x="324" y="216" text-anchor="end">str?</text>
+<text class="field" x="16" y="237">address</text><text class="type" x="324" y="237" text-anchor="end">str?</text>
+<text class="field" x="16" y="258">attendance</text><text class="type" x="324" y="258" text-anchor="end">str?</text>
+<text class="field" x="16" y="279">deadline</text><text class="type" x="324" y="279" text-anchor="end">str?</text>
+<text class="field" x="16" y="300">queried_at</text><text class="type" x="324" y="300" text-anchor="end">str?</text>
+<text class="field" x="16" y="321">work_mode</text><text class="type" x="324" y="321" text-anchor="end">enum</text>
+</g>
+<g transform="translate(1300 280)"><rect width="340" height="211" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Recommendation</text><text class="sub" x="324" y="28" text-anchor="end">综合推荐</text>
+<text class="field" x="16" y="69">verdict</text><text class="type" x="324" y="69" text-anchor="end">enum</text>
+<text class="field" x="16" y="90">reason</text><text class="type" x="324" y="90" text-anchor="end">Text</text>
+<text class="field" x="16" y="111">commute</text><text class="type" x="324" y="111" text-anchor="end">Commute?</text>
+<text class="field" x="16" y="132">strengths</text><text class="type" x="324" y="132" text-anchor="end">str[]</text>
+<text class="field" x="16" y="153">gaps</text><text class="type" x="324" y="153" text-anchor="end">str[]</text>
+<text class="field" x="16" y="174">conflicts</text><text class="type" x="324" y="174" text-anchor="end">str[]</text>
+<text class="field" x="16" y="195">unknowns</text><text class="type" x="324" y="195" text-anchor="end">str[]</text>
+</g>
+<g transform="translate(1300 675)"><rect width="340" height="232" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Commute</text><text class="sub" x="324" y="28" text-anchor="end">通勤</text>
+<text class="field" x="16" y="69">origin</text><text class="type" x="324" y="69" text-anchor="end">str</text>
+<text class="field" x="16" y="90">destination</text><text class="type" x="324" y="90" text-anchor="end">str</text>
+<text class="field" x="16" y="111">origin_location</text><text class="type" x="324" y="111" text-anchor="end">Location?</text>
+<text class="field" x="16" y="132">destination_location</text><text class="type" x="324" y="132" text-anchor="end">Location?</text>
+<text class="field" x="16" y="153">distance_km</text><text class="type" x="324" y="153" text-anchor="end">float?</text>
+<text class="field" x="16" y="174">duration_minutes</text><text class="type" x="324" y="174" text-anchor="end">float?</text>
+<text class="field" x="16" y="195">transport</text><text class="type" x="324" y="195" text-anchor="end">str</text>
+<text class="field" x="16" y="216">address_status</text><text class="type" x="324" y="216" text-anchor="end">enum</text>
+</g>
+<g transform="translate(1300 1000)"><rect width="340" height="106" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Location</text><text class="sub" x="324" y="28" text-anchor="end">地理坐标</text>
+<text class="field" x="16" y="69">longitude</text><text class="type" x="324" y="69" text-anchor="end">float</text>
+<text class="field" x="16" y="90">latitude</text><text class="type" x="324" y="90" text-anchor="end">float</text>
+</g>
+<g transform="translate(880 800)"><rect width="340" height="106" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#34496c"/><text class="heading" x="16" y="29">Selection</text><text class="sub" x="324" y="28" text-anchor="end">选定岗位</text>
+<text class="field" x="16" y="69">profile</text><text class="type" x="324" y="69" text-anchor="end">Profile</text>
+<text class="field" x="16" y="90">job</text><text class="type" x="324" y="90" text-anchor="end">Recommendation</text>
+</g>
+<g transform="translate(880 1000)"><rect width="340" height="85" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#34496c"/><text class="heading" x="16" y="29">Followup</text><text class="sub" x="324" y="28" text-anchor="end">追问请求</text>
+<text class="field" x="16" y="69">question</text><text class="type" x="324" y="69" text-anchor="end">Text</text>
+</g>
+<g transform="translate(880 1170)"><rect width="340" height="169" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#34496c"/><text class="heading" x="16" y="29">Preparation</text><text class="sub" x="324" y="28" text-anchor="end">求职准备</text>
+<text class="field" x="16" y="69">interview</text><text class="type" x="324" y="69" text-anchor="end">Text</text>
+<text class="field" x="16" y="90">learning</text><text class="type" x="324" y="90" text-anchor="end">Text</text>
+<text class="field" x="16" y="111">resume</text><text class="type" x="324" y="111" text-anchor="end">Text</text>
+<text class="field" x="16" y="132">strengths</text><text class="type" x="324" y="132" text-anchor="end">str[]</text>
+<text class="field" x="16" y="153">gaps</text><text class="type" x="324" y="153" text-anchor="end">str[]</text>
+</g>
+<g transform="translate(460 1170)"><rect width="340" height="85" rx="10" fill="white" stroke="#cad7df"/><path d="M0 44V10Q0 0 10 0H330Q340 0 340 10V44Z" fill="#126c61"/><text class="heading" x="16" y="29">Answer</text><text class="sub" x="324" y="28" text-anchor="end">追问回复</text>
+<text class="field" x="16" y="69">answer</text><text class="type" x="324" y="69" text-anchor="end">Text</text>
+</g>
+<path d="M210 335 V246" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M380 410 H460" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M380 636 H460" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M210 707 V825" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M630 340 V267" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M630 800 V719" stroke="#34496c" fill="none" stroke-width="2" marker-end="url(#inherit)"/>
+<path d="M630 1000 V885" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M880 842 H800" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M1050 1000 V906" stroke="#34496c" fill="none" stroke-width="2" marker-end="url(#inherit)"/>
+<path d="M1300 373 H1220" stroke="#34496c" fill="none" stroke-width="2" marker-end="url(#inherit)"/>
+<path d="M1220 850 H1260 V568 H1370 V491" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M1530 491 V675" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M1400 907 V1000" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<path d="M1540 907 V1000" stroke="#167764" fill="none" stroke-width="2" marker-end="url(#ref)"/>
+<text x="40" y="1198" font-size="20" font-weight="bold">接口返回类型</text>
+<text x="40" y="1238" class="key">POST /followup　→　Answer</text>
+<text x="40" y="1275" class="key">POST /preparation　→　Preparation</text>
+<text x="40" y="1312" class="key">POST /recommendations</text>
+<text x="40" y="1340" class="key">→　Recommendation[]</text>
+</svg>

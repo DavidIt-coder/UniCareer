@@ -1,27 +1,27 @@
 # 项目结构与实施状态
 
-2026-12-12 更新。当前可独立运行本地演示，启动与检查命令见 [README](README.md)。
+2026-12-13 更新。Mission 6 已接入分步求职分析、推荐和岗位咨询，启动与检查命令见 [README](README.md)。
 
 | 位置 | 已实现 | 待接入 |
 |---|---|---|
-| backend/app/agents/ | dialogue.py 对话引导，planner.py 固定编排，demo.py 提供五个角色的示例实现和 TODO | HelloAgents SimpleAgent 与真实提示词 |
-| backend/app/api/、models/ | FastAPI 五个 POST 接口、健康检查与 Pydantic 模型 | 真实工具结果 |
-| backend/app/services/ | 可选模型对话、本地 PDF / OCR 与 MCP 工具发现入口 | 实际检索、地图、Tavily |
-| backend/tests/ | 示例流程和无效请求测试 | 真实服务联调 |
-| frontend/src/views/、components/ | 多轮对话、选填资料、文件预览、方向和示例岗位 | 地图、真实推荐证据 |
-| frontend/src/composables/、services/、types/ | 本次会话、HTTP 客户端与接口类型 | 真实数据扩展 |
+| backend/app/agents/ | [五个 BaseAgent 子类与 CareerPlanner](docs/设计/智能体工作流.md)，demo.py 仅用于测试 | 跨专业回归 |
+| backend/app/api/、models/ | FastAPI 八个 POST 接口、健康检查与证据模型 | 课程验收 |
+| backend/app/services/ | 模型、PDF / OCR 与[三个外部服务](docs/设计/外部工具接入.md) | 更多专业的真实样例 |
+| backend/tests/ | 数据模型、角色、协作、HTTP 与工具测试 | 课程演示回归 |
+| frontend/src/views/、components/ | 分组问答、基础资料、附件选择、画像核对、方向、岗位证据、高德公交跳转、求职准备 | 更多地址样本 |
+| frontend/src/composables/、services/、types/ | [五步求职流程](docs/设计/接口与数据.md)、HTTP 客户端与接口类型 | 真实数据扩展 |
 | frontend/src/router/ | 保留空目录，当前单页无需路由 | 暂无 |
 
 ## 目标模块边界
 
 ```mermaid
 flowchart LR
-  UI["Vue 3 对话与卡片"] -->|HTTP| API["FastAPI"]
+  UI["Vue 3 分步求职页面"] -->|HTTP| API["FastAPI"]
   API --> Flow["CareerPlanner 固定编排"]
-  Flow --> Agents["HelloAgents 专业智能体"]
+  Flow --> Agents["五个专业智能体"]
   Agents --> Model["ECNU-Plus 或 DeepSeek"]
   Agents --> Tools["校招宝 / 高德 / Tavily"]
-  Flow --> Context["本次咨询上下文"]
+  UI --> Context["浏览器内的本次咨询上下文"]
   API -->|阶段结果| UI
 ```
 
@@ -34,9 +34,9 @@ flowchart LR
 | 1 | 环境及工具接入 | 模型与校招宝能返回有效结果，Tavily 和高德分别验证成功与失败分支 |
 | 2 | 用户画像、职业探索 | 无简历也能完成补问、确认画像并选方向 |
 | 3 | 岗位搜索 | 由选择生成检索词，取详情、去重、保留原始链接 |
-| 4 | 综合推荐 | 能解释硬性冲突、信息不足与推荐排序，按需展示通勤地图 |
+| 4 | 综合推荐 | 能解释硬性冲突、信息不足与推荐排序，按需跳转高德公交 |
 | 5 | 求职准备 | 选中岗位后生成有经历依据的面试重点和学习方向 |
-| 6 | 前端联调 | 一次咨询从表单运行到建议，展示真实进度与基本错误提示 |
+| 6 | 前端联调 | 一次咨询从资料填写运行到建议，展示真实进度与基本错误提示 |
 | 7 | 课程验收 | 按 [用例与演示](docs/验收/用例与演示.md) 记录真实运行，提交实验报告和视频 |
 
-本地演示已在浏览器验证。校招宝此前曾独立查询成功，本次通过项目 MCP 客户端初始化返回 HTTP 403，尚未确认原因。模型调用需配置密钥后另行验证。
+当前验证范围见[验收记录](docs/验收/用例与演示.md)。已验证从模型检索计划到真实招聘结果的接口调用。
